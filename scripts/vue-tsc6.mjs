@@ -4,6 +4,6 @@
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { run } = require('vue-tsc')
+const { run } = /** @type {{ run: (tscPath: string) => void }} */ (require('vue-tsc'))
 
 run(require.resolve('@typescript/typescript6/lib/tsc.js'))

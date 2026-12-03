@@ -28,7 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `dist/composable.d.ts`) instead of a single bundled file, and the `.d.cts`
   twins are derived by `scripts/emit-cts-types.mjs`. The demo type-check still
   runs vue-tsc on TypeScript 6. The published declarations declare the same
-  API.
+  API. Type-aware lint rules (`no-floating-promises`, the `no-unsafe-*`
+  family and others) run again through `oxlint --type-aware` and
+  `oxlint-tsgolint`.
 
 ### Fixed
 

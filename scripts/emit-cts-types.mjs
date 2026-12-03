@@ -11,26 +11,32 @@ import { join } from 'node:path'
 const RELATIVE_JS_SPECIFIER = /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}\/[^'"]*)\.js\2/g
 const SOURCE_MAP_REFERENCE = /(\/\/# sourceMappingURL=.*)\.d\.ts\.map/g
 
+/** @param {string} content */
 export const toCtsContent = (content) =>
   content
     .replace(RELATIVE_JS_SPECIFIER, '$1$2$3.cjs$2')
     .replace(SOURCE_MAP_REFERENCE, '$1.d.cts.map')
 
+/** @param {string} path */
 export const toCtsPath = (path) => path.replace(/\.d\.ts(\.map)?$/, '.d.cts$1')
 
+/** @param {string} path */
 const isDeclaration = (path) => path.endsWith('.d.ts') || path.endsWith('.d.ts.map')
 
+/** @param {string} dir */
 const listFiles = async (dir) =>
   (await readdir(dir, { withFileTypes: true })).flatMap((entry) =>
     entry.isDirectory() ? [] : [join(dir, entry.name)],
   )
 
 // Declaration maps are copied as is, only .d.ts files are rewritten.
+/** @param {string} path */
 const emitTwin = async (path) => {
   const content = await readFile(path, 'utf8')
   return writeFile(toCtsPath(path), path.endsWith('.map') ? content : toCtsContent(content))
 }
 
+/** @param {string} outDir */
 const main = async (outDir) => {
   const declarations = (await listFiles(outDir)).filter(isDeclaration)
   if (declarations.length === 0) throw new Error(`no .d.ts files found in ${outDir}`)
