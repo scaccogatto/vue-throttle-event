@@ -22,12 +22,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   threw. CI now also runs the tests against Vue 3.2.0.
 - `engines.node` is set to `>=24`, the version CI tests.
 - `homepage` points at the live demo instead of the npm page.
+- Tooling: the library is now type-checked with TypeScript 7 and linted with
+  oxlint (ESLint and `vite-plugin-dts` are gone). Declarations are emitted by
+  `tsc` as one file per module (`dist/index.d.ts` re-exports from
+  `dist/composable.d.ts`) instead of a single bundled file, and the `.d.cts`
+  twins are derived by `scripts/emit-cts-types.mjs`. The demo type-check still
+  runs vue-tsc on TypeScript 6. The published declarations declare the same
+  API.
 
 ### Fixed
 
 - Type declarations resolve under `moduleResolution: node16`/`nodenext`. The
-  types are now a single bundled file with no relative imports, shipped as
-  `index.d.ts` for `import` and `index.d.cts` for `require`, with `types`
+  types are shipped as `index.d.ts` for `import` and `index.d.cts` for
+  `require`, with `types`
   first in each `exports` condition. CJS consumers no longer get ESM-typed
   declarations.
 

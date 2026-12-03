@@ -1,2 +1,2 @@
-export { useThrottledEvent } from './composable'
-export type { ThrottledEventOptions } from './composable'
+export { useThrottledEvent } from './composable.js'
+export type { ThrottledEventOptions } from './composable.js'
